@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-server",
+  "version": "1.0.0",
+  "description": "Backend server for portfolio with MySQL",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["express", "mysql", "portfolio"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  }
+}

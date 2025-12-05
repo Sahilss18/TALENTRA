@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    background-color: #FFF5E1;
+    color: #111827;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20;
+  }
+  
+  /* Pixel Art Text Effect */
+  .pixel-text {
+    font-family: 'Press Start 2P', monospace;
+    color: #FF4757;
+    image-rendering: pixelated;
+    text-shadow: 
+      2px 2px 0px rgba(0, 0, 0, 0.2),
+      4px 4px 0px rgba(255, 71, 87, 0.3);
+  }
+
+  /* Gradient Text with Multiple Colors */
+  .gradient-text {
+    background: linear-gradient(to right, #FF4757, #FF6AC2, #5FD3F3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .gradient-text-alt {
+    background: linear-gradient(to right, #FFD93D, #FFA502, #FF4757);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+  
+  /* Graphic Card Styles */
+  .graphic-card {
+    @apply bg-white rounded-2xl p-6 border-4 border-gray-900 relative overflow-hidden;
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .graphic-card:hover {
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.6), 8px 8px 0px 0px rgba(0, 0, 0, 0.25);
+    transform: translateY(-8px);
+    border-color: #FF4757;
+  }
+
+  .graphic-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-20 h-20 opacity-20;
+    background: linear-gradient(to bottom right, #FFD93D, #FFA502);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+  }
+
+  /* Pixel Button */
+  .btn-pixel {
+    background-color: #FF4757;
+    color: white;
+    padding: 1rem 2rem;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.25);
+    border: 4px solid #111827;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(
+      0 8px, 8px 8px, 8px 0,
+      calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+      100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+      8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+    transition: all 0.2s;
+  }
+
+  .btn-pixel:hover {
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.25);
+    background-color: #E84044;
+    transform: translateY(-4px);
+  }
+
+  .btn-pixel:active {
+    box-shadow: none;
+    transform: translateY(0);
+  }
+
+  /* Outlined Button */
+  .btn-outline-graphic {
+    border: 4px solid #111827;
+    color: #111827;
+    padding: 0.75rem 2rem;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    background: white;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s;
+  }
+
+  .btn-outline-graphic:hover {
+    background: #111827;
+    color: white;
+  }
+
+  /* Color Block Backgrounds */
+  .color-block-red {
+    background: linear-gradient(to bottom right, #FF4757, #E84044);
+  }
+
+  .color-block-blue {
+    background: linear-gradient(to bottom right, #5FD3F3, #45B8D9);
+  }
+
+  .color-block-yellow {
+    background: linear-gradient(to bottom right, #FFD93D, #FFA502);
+  }
+
+  .color-block-pink {
+    background: linear-gradient(to bottom right, #FF6AC2, #FF4757);
+  }
+
+  /* Decorative Elements */
+  .deco-dots {
+    background-image: radial-gradient(circle, #000 2px, transparent 2px);
+    background-size: 24px 24px;
+    opacity: 0.1;
+  }
+
+  .deco-lines {
+    background-image: 
+      linear-gradient(90deg, transparent 0%, transparent calc(50% - 1px), #000 calc(50% - 1px), #000 calc(50% + 1px), transparent calc(50% + 1px), transparent 100%),
+      linear-gradient(0deg, transparent 0%, transparent calc(50% - 1px), #000 calc(50% - 1px), #000 calc(50% + 1px), transparent calc(50% + 1px), transparent 100%);
+    background-size: 30px 30px;
+    opacity: 0.05;
+  }
+
+  /* Tag Style */
+  .tag-graphic {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 3px solid #111827;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .tag-graphic:hover {
+    transform: translateY(-4px);
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Section Title */
+  .section-title {
+    font-size: 3rem;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 900;
+    position: relative;
+    display: inline-block;
+  }
+
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 4.5rem;
+    }
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-3 -z-10;
+    background: #FFD93D;
+    transform: skew(-2deg);
+  }
+}
+
+/* Pixel Art Animations */
+@keyframes pixelate {
+  0%, 100% {
+    filter: contrast(1);
+  }
+  50% {
+    filter: contrast(1.2);
+  }
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #FF4757;
+  color: white;
+}
+
+::-moz-selection {
+  background-color: #FF4757;
+  color: white;
+}
+
+/* Custom Scrollbar - Graphic Style */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF5E1;
+  border-left: 4px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF4757 0%, #FFA502 100%);
+  border: 3px solid #000;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF6B7A 0%, #FFB733 100%);
+}
+
+/* Retro Loading Animation */
+@keyframes retro-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.loading-spinner {
+  animation: retro-spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.glitch-effect:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
