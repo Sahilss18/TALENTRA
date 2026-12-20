@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: talentra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: talentra
+      POSTGRES_USER: talentra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_local_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - talentra_pgdata:/var/lib/postgresql/data
+      - ../database/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talentra -d talentra"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    container_name: talentra-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - talentra_redisdata:/data
+  ollama:
+    image: ollama/ollama:latest
+    container_name: talentra-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - talentra_ollama:/root/.ollama
+volumes:
+  talentra_pgdata:
+  talentra_redisdata:
+  talentra_ollama:
