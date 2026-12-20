@@ -8,6 +8,8 @@ Models for Members 2, 3, and 4 will be registered here in subsequent phases.
 """
 
 from app.database.base import Base
+# Member 2 - Candidate profile
+from app.models.candidate import CandidateProfile
 from app.models.identity import (
     AuditEvent,
     BlockEntry,
@@ -76,4 +78,6 @@ __all__ = [
     "RegisteredDevice",
     "SeatAllocation",
     "SessionRevocation",
+     # candidate profile (1) - Member 2
+    "CandidateProfile",
 ]
