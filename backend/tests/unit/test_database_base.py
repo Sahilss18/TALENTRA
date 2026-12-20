@@ -75,17 +75,17 @@ def test_immutability_guard_blocks_update_and_delete():
         session.commit()
 
     with Session(engine) as session:
-        rec = session.get(_DummyImmutable, 1)
-        assert rec is not None
-        rec.note = "mutated"
+        loaded = session.get(_DummyImmutable, 1)
+        assert loaded is not None
+        loaded.note = "mutated"
         with pytest.raises(ImmutableRecordError):
             session.flush()
         session.rollback()
 
     with Session(engine) as session:
-        rec = session.get(_DummyImmutable, 1)
-        assert rec is not None
-        session.delete(rec)
+        loaded = session.get(_DummyImmutable, 1)
+        assert loaded is not None
+        session.delete(loaded)
         with pytest.raises(ImmutableRecordError):
             session.flush()
         session.rollback()

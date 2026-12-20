@@ -161,6 +161,56 @@ class RevokeSessionRequest(BaseModel):
     reason_code: str = Field(default="user_revoked", min_length=1, max_length=80)
 
 
+class ChangePasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=1, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def _validate_new_password(cls, value: str) -> str:
+        return validate_password_strength(value)
+
+
+class EmailVerificationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=20, max_length=512)
+
+
+class EmailActionRequest(BaseModel):
+    """Generic email request used for resend-verification and forgot-password."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=3, max_length=254)
+
+    @field_validator("email")
+    @classmethod
+    def _validate_email(cls, value: str) -> str:
+        return normalize_email(value)
+
+
+class PasswordResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=20, max_length=512)
+    new_password: str = Field(min_length=1, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def _validate_new_password(cls, value: str) -> str:
+        return validate_password_strength(value)
+
+
+class LifecycleMessageResponse(BaseModel):
+    """Non-enumerating status message for account lifecycle actions."""
+
+    message: str
+    email_delivery_configured: bool | None = None
+
+
 class TokenPairResponse(BaseModel):
     access_token: str
     refresh_token: str

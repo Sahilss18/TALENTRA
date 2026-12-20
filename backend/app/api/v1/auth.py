@@ -14,7 +14,12 @@ from app.database.session import get_db
 from app.models.identity import UserAccount
 from app.schemas.auth import (
     AuthPrincipal,
+    ChangePasswordRequest,
+    EmailActionRequest,
+    EmailVerificationRequest,
+    LifecycleMessageResponse,
     LoginRequest,
+    PasswordResetRequest,
     RefreshRequest,
     RegisterRequest,
     RegisterResponse,
@@ -22,10 +27,20 @@ from app.schemas.auth import (
     UserMeResponse,
 )
 from app.services.auth_service import (
+    change_password,
     login_user,
     logout_session,
     refresh_user_tokens,
     register_user,
+    request_email_verification,
+    request_password_reset,
+    reset_password_with_token,
+    verify_email_with_token,
+)
+from app.services.email_service import (
+    EmailProvider,
+    UnconfiguredEmailProvider,
+    get_email_provider,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -103,4 +118,99 @@ def get_me(
         roles=sorted(principal.roles),
         permissions=sorted(principal.permissions),
         created_at=user.created_at,
+    )
+
+
+@router.post("/change-password", response_model=LifecycleMessageResponse)
+def change_current_password(
+    payload: ChangePasswordRequest,
+    principal: Annotated[AuthPrincipal, Depends(get_current_principal)],
+    db: Annotated[Session, Depends(get_db)],
+) -> LifecycleMessageResponse:
+    """Change the caller's password and revoke all other active sessions."""
+    revoked = change_password(
+        db,
+        principal=principal,
+        current_password=payload.current_password,
+        new_password=payload.new_password,
+    )
+    return LifecycleMessageResponse(
+        message=f"Password updated. Revoked {revoked} other active session(s)."
+    )
+
+
+@router.post("/verify-email", response_model=RegisterResponse)
+def verify_email(
+    payload: EmailVerificationRequest,
+    db: Annotated[Session, Depends(get_db)],
+) -> RegisterResponse:
+    """Consume a single-use email verification token (requires migration 0002)."""
+    user = verify_email_with_token(db, raw_token=payload.token)
+    return RegisterResponse.model_validate(user)
+
+
+@router.post("/resend-verification", response_model=LifecycleMessageResponse)
+def resend_verification(
+    payload: EmailActionRequest,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    email_provider: Annotated[EmailProvider, Depends(get_email_provider)],
+) -> LifecycleMessageResponse:
+    """Issue a new verification token without disclosing account existence."""
+    client_ip = request.client.host if request.client else None
+    request_email_verification(
+        db,
+        email=payload.email,
+        settings=settings,
+        email_provider=email_provider,
+        ip_address=client_ip,
+    )
+    return LifecycleMessageResponse(
+        message="If an unverified account matches that email, a verification link has been queued.",
+        email_delivery_configured=not isinstance(email_provider, UnconfiguredEmailProvider),
+    )
+
+
+@router.post("/forgot-password", response_model=LifecycleMessageResponse)
+def forgot_password(
+    payload: EmailActionRequest,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    email_provider: Annotated[EmailProvider, Depends(get_email_provider)],
+) -> LifecycleMessageResponse:
+    """Request a single-use password reset token without disclosing account existence."""
+    client_ip = request.client.host if request.client else None
+    request_password_reset(
+        db,
+        email=payload.email,
+        settings=settings,
+        email_provider=email_provider,
+        ip_address=client_ip,
+    )
+    return LifecycleMessageResponse(
+        message=(
+            "If an eligible account matches that email, password reset instructions were queued."
+        ),
+        email_delivery_configured=not isinstance(email_provider, UnconfiguredEmailProvider),
+    )
+
+
+@router.post("/reset-password", response_model=LifecycleMessageResponse)
+def reset_password(
+    payload: PasswordResetRequest,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+) -> LifecycleMessageResponse:
+    """Consume a reset token, update Argon2id password, and revoke all active sessions."""
+    client_ip = request.client.host if request.client else None
+    revoked = reset_password_with_token(
+        db,
+        raw_token=payload.token,
+        new_password=payload.new_password,
+        ip_address=client_ip,
+    )
+    return LifecycleMessageResponse(
+        message=f"Password reset complete. Revoked {revoked} active session(s)."
     )

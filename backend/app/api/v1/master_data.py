@@ -283,6 +283,14 @@ def list_lookup_types(
     return _page([LookupTypeResponse.model_validate(i) for i in items], total, limit, offset)
 
 
+@router.get("/lookup-types/{lookup_type_id}", response_model=LookupTypeResponse)
+def get_lookup_type(
+    lookup_type_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> LookupTypeResponse:
+    return LookupTypeResponse.model_validate(svc.get_lookup_type(db, lookup_type_id))
+
+
 @router.get("/lookup-values", response_model=PageResponse[LookupValueResponse])
 def list_lookup_values(
     db: Annotated[Session, Depends(get_db)],
@@ -301,6 +309,14 @@ def list_lookup_values(
         sort_by=sort_by, sort_dir=sort_dir, limit=limit, offset=offset,
     )
     return _page([LookupValueResponse.model_validate(i) for i in items], total, limit, offset)
+
+
+@router.get("/lookup-values/{lookup_value_id}", response_model=LookupValueResponse)
+def get_lookup_value(
+    lookup_value_id: int,
+    db: Annotated[Session, Depends(get_db)],
+) -> LookupValueResponse:
+    return LookupValueResponse.model_validate(svc.get_lookup_value(db, lookup_value_id))
 
 
 @router.get(

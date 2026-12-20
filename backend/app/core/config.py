@@ -71,6 +71,14 @@ class Settings(BaseSettings):
     field_encryption_key: SecretStr | None = None
     lookup_hash_key: SecretStr | None = None
 
+    # Account lifecycle & brute-force lockout controls
+    auth_lockout_enabled: bool = True
+    auth_lockout_max_attempts: int = Field(default=5, ge=1, le=50)
+    auth_lockout_window_minutes: int = Field(default=15, ge=1, le=1440)
+    email_verification_expire_hours: int = Field(default=24, ge=1, le=168)
+    password_reset_expire_minutes: int = Field(default=30, ge=5, le=240)
+    invitation_expire_hours: int = Field(default=72, ge=1, le=720)
+
     # Optional external services
     redis_url: SecretStr | None = None
     ollama_base_url: str = "http://localhost:11434"

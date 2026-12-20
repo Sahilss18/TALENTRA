@@ -30,7 +30,7 @@ TEST_SECRET = "t" * 64
 def _settings(**overrides) -> Settings:
     values = {"app_env": "test", "jwt_secret": TEST_SECRET}
     values.update(overrides)
-    return Settings(_env_file=None, **values)  # type: ignore[call-arg]
+    return Settings(_env_file=None, **values)
 
 
 def test_argon2id_hash_and_verify():

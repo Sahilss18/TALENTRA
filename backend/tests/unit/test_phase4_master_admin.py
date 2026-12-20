@@ -79,7 +79,7 @@ def phase4_env():
     )
 
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         jwt_secret=TEST_JWT_SECRET,
         access_token_expire_minutes=15,

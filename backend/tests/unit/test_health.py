@@ -26,7 +26,7 @@ def test_readiness_returns_503_when_database_unconfigured(make_client, test_sett
 
 def test_readiness_returns_200_with_sqlite_in_memory(make_client):
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         database_url="sqlite+pysqlite:///:memory:",
     )
@@ -41,7 +41,7 @@ def test_readiness_returns_200_with_sqlite_in_memory(make_client):
 
 def test_production_hides_openapi_docs(make_client):
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="production",
         database_url="postgresql+psycopg://u:p@db.example/talentra",
         jwt_secret="x" * 48,

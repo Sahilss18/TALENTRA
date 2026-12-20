@@ -81,7 +81,7 @@ def sec_env():
     )
 
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         jwt_secret=TEST_JWT_SECRET,
         access_token_expire_minutes=15,
@@ -346,7 +346,7 @@ def test_self_lockout_and_last_global_admin_protection(sec_env):
 
     fake_pg = _FakePGSession()
     holders = get_active_global_permission_holder_ids(
-        fake_pg,  # type: ignore[arg-type]
+        fake_pg,
         PERM_USER_MANAGE,
         for_update=True,
     )

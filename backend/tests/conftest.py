@@ -22,7 +22,7 @@ def _reset_caches():
 @pytest.fixture()
 def test_settings() -> Settings:
     return Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         debug=False,
         log_format="json",

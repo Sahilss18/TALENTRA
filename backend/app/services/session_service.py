@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 from typing import Any, cast
+from uuid import UUID, uuid4
 
-from sqlalchemy import CursorResult, select, update
+from sqlalchemy import CursorResult, inspect, select, text, update
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
@@ -28,6 +29,98 @@ def _as_utc(value: datetime) -> datetime:
 
 def _supports_for_update(db: Session) -> bool:
     return db.get_bind().dialect.name == "postgresql"
+
+
+def has_token_family_column(db: Session) -> bool:
+    """Return True once migration `0002` adds `identity.user_session.token_family_id`."""
+    conn = db.connection()
+    inspector = inspect(conn)
+    translate_map = (
+        db.get_bind().get_execution_options().get("schema_translate_map") or {}
+    )
+    schema = (
+        translate_map.get("identity", "identity")
+        if "identity" in translate_map
+        else "identity"
+    )
+    try:
+        cols = inspector.get_columns("user_session", schema=schema)
+    except NotImplementedError:
+        cols = inspector.get_columns("user_session")
+    return any(c.get("name") == "token_family_id" for c in cols)
+
+
+def _table_ref(db: Session, schema: str, table_name: str) -> str:
+    bind = db.get_bind()
+    translate_map = bind.get_execution_options().get("schema_translate_map") or {}
+    effective = translate_map.get(schema, schema) if schema in translate_map else schema
+    return f"{effective}.{table_name}" if effective else table_name
+
+
+def assign_token_family_id(
+    db: Session,
+    *,
+    session_id: int,
+    token_family_id: UUID | None = None,
+) -> UUID | None:
+    """Stamp `token_family_id` on a session when migration `0002` has been applied.
+
+    No-op on the pre-`0002` live Neon schema so `Base.metadata` remains aligned
+    with the 28 live tables.
+    """
+    if not has_token_family_column(db):
+        return None
+    fid = token_family_id or uuid4()
+    tbl = _table_ref(db, "identity", "user_session")
+    db.execute(
+        text(f"UPDATE {tbl} SET token_family_id = :fid WHERE id = :sid"),
+        {"fid": str(fid), "sid": session_id},
+    )
+    return fid
+
+
+def revoke_session_family(
+    db: Session,
+    *,
+    token_family_id: UUID | str,
+    actor_user_id: int | None,
+    reason_code: str = "refresh_token_family_revoked",
+    now: datetime | None = None,
+) -> int:
+    """Revoke every active session sharing `token_family_id` (requires migration `0002`).
+
+    NOTE: This handles family-wide revocation once sessions carry `token_family_id`.
+    Full *post-rotation* replay detection of previously used refresh tokens still
+    requires a dedicated token-history table (storing rotated hashes + family IDs)
+    because `identity.user_session.refresh_token_hash` is overwritten in place.
+    """
+    if not has_token_family_column(db):
+        return 0
+    tbl = _table_ref(db, "identity", "user_session")
+    session_ids = list(
+        db.execute(
+            text(
+                f"SELECT id FROM {tbl} "
+                "WHERE token_family_id = :fid AND ended_at IS NULL"
+            ),
+            {"fid": str(token_family_id)},
+        )
+        .scalars()
+        .all()
+    )
+    revoked = 0
+    for sid in session_ids:
+        sess = db.get(UserSession, sid)
+        if sess is not None and sess.ended_at is None:
+            revoke_session(
+                db,
+                sess,
+                actor_user_id=actor_user_id,
+                reason_code=reason_code,
+                now=now,
+            )
+            revoked += 1
+    return revoked
 
 
 def create_session(
@@ -59,6 +152,7 @@ def create_session(
     )
     db.add(session)
     db.flush()
+    assign_token_family_id(db, session_id=session.id)
     return session, raw_refresh
 
 

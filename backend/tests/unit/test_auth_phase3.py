@@ -138,7 +138,7 @@ def phase3_env():
     )
 
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         jwt_secret=TEST_JWT_SECRET,
         access_token_expire_minutes=15,
@@ -552,7 +552,7 @@ def test_concurrent_refresh_only_one_request_succeeds(tmp_path: Path):
             expire_on_commit=False,
         )
         cfg = Settings(
-            _env_file=None,  # type: ignore[call-arg]
+            _env_file=None,
             app_env="test",
             jwt_secret=TEST_JWT_SECRET,
             access_token_expire_minutes=15,

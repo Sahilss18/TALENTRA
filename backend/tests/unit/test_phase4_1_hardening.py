@@ -75,7 +75,7 @@ def test_advisory_lock_runs_first_and_never_commits_on_postgresql():
             committed = True
 
     fake_db = _FakePGSession()
-    acquire_global_admin_lock(fake_db)  # type: ignore[arg-type]
+    acquire_global_admin_lock(fake_db)
     assert committed is False
     assert "pg_advisory_xact_lock" in executed[0][0]
     assert executed[0][1] == {"lock_key": GLOBAL_USER_MANAGE_LOCK_KEY}
@@ -84,7 +84,7 @@ def test_advisory_lock_runs_first_and_never_commits_on_postgresql():
     executed.clear()
     with pytest.raises(NotFoundError):
         update_user_status(
-            fake_db,  # type: ignore[arg-type]
+            fake_db,
             999,
             account_status="suspended",
             actor_user_id=1,
@@ -96,7 +96,7 @@ def test_advisory_lock_runs_first_and_never_commits_on_postgresql():
     # Verify soft_delete_user uses the exact same canonical lock order.
     executed.clear()
     with pytest.raises(NotFoundError):
-        soft_delete_user(fake_db, 999, actor_user_id=1)  # type: ignore[arg-type]
+        soft_delete_user(fake_db, 999, actor_user_id=1)
     assert "pg_advisory_xact_lock" in executed[0][0]
     assert "FROM identity.user_account" in executed[1][0]
     assert "FOR UPDATE" in executed[1][0]
@@ -245,7 +245,7 @@ def master_filter_env():
         expire_on_commit=False,
     )
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="test",
         jwt_secret=TEST_JWT_SECRET,
     )

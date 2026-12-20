@@ -11,7 +11,7 @@ from app.core.config import BACKEND_DIR, ENV_FILE_PATH, Settings
 
 
 def test_default_settings_load_without_env_file():
-    cfg = Settings(_env_file=None)  # type: ignore[call-arg]
+    cfg = Settings(_env_file=None)
     assert cfg.app_name == "Talentra API"
     assert cfg.app_env == "development"
     assert cfg.api_v1_prefix == "/api/v1"
@@ -20,7 +20,7 @@ def test_default_settings_load_without_env_file():
 
 def test_database_url_scheme_normalization_and_secret_masking():
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         database_url="postgres://alice:supersecret@db.example/talentra",
     )
     assert cfg.normalized_database_url() == "postgresql+psycopg://alice:supersecret@db.example/talentra"
@@ -30,7 +30,7 @@ def test_database_url_scheme_normalization_and_secret_masking():
 
 def test_direct_database_url_takes_precedence_for_migrations():
     cfg = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         database_url="postgresql+psycopg://u:p@pool.example/talentra",
         direct_database_url="postgresql+psycopg://u:p@direct.example/talentra",
     )
@@ -40,37 +40,37 @@ def test_direct_database_url_takes_precedence_for_migrations():
 
 def test_invalid_database_scheme_rejected():
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, database_url="mysql://u:p@localhost/db")  # type: ignore[call-arg]
+        Settings(_env_file=None, database_url="mysql://u:p@localhost/db")
 
 
 def test_cors_origins_parses_comma_separated_and_json():
     cfg_csv = Settings(
-        _env_file=None,  # type: ignore[call-arg]
-        cors_origins="http://a.test, http://b.test",  # type: ignore[arg-type]
+        _env_file=None,
+        cors_origins="http://a.test, http://b.test",
     )
     assert cfg_csv.cors_origins == ["http://a.test", "http://b.test"]
 
     cfg_json = Settings(
-        _env_file=None,  # type: ignore[call-arg]
-        cors_origins='["http://x.test"]',  # type: ignore[arg-type]
+        _env_file=None,
+        cors_origins='["http://x.test"]',
     )
     assert cfg_json.cors_origins == ["http://x.test"]
 
 
 def test_production_requires_database_url_strong_jwt_and_no_debug():
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, app_env="production", debug=True)  # type: ignore[call-arg]
+        Settings(_env_file=None, app_env="production", debug=True)
 
     with pytest.raises(ValidationError):
         Settings(
-            _env_file=None,  # type: ignore[call-arg]
+            _env_file=None,
             app_env="production",
             database_url="postgresql+psycopg://u:p@db.example/talentra",
             jwt_secret="too-short",
         )
 
     valid = Settings(
-        _env_file=None,  # type: ignore[call-arg]
+        _env_file=None,
         app_env="production",
         database_url="postgresql+psycopg://u:p@db.example/talentra",
         jwt_secret="a" * 40,
@@ -91,6 +91,6 @@ def test_env_file_path_resolves_to_backend_dotenv_regardless_of_cwd(tmp_path: Pa
     fake_env.write_text("APP_NAME=Talentra CWD Test\nLOG_FORMAT=text\n", encoding="utf-8")
 
     monkeypatch.chdir(tmp_path)
-    cfg = Settings(_env_file=fake_env)  # type: ignore[call-arg]
+    cfg = Settings(_env_file=fake_env)
     assert cfg.app_name == "Talentra CWD Test"
     assert cfg.log_format == "text"

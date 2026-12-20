@@ -58,8 +58,8 @@ class _FakeConnection:
     def __enter__(self) -> _FakeConnection:
         return self
 
-    def __exit__(self, exc_type, exc, tb) -> bool:
-        return False
+    def __exit__(self, exc_type, exc, tb) -> None:
+        return None
 
     def rollback(self) -> None:
         self.rolled_back = True
@@ -245,7 +245,7 @@ def test_readonly_engine_sets_postgresql_readonly_execution_option():
 def test_inspect_live_database_checks_readonly_first_and_rolls_back():
     conn = _FakeConnection(transaction_read_only="on")
     engine = _FakeEngine(conn)
-    live = inspect_live_database("postgresql+psycopg://u:s3cr3t@localhost/db", engine=engine)  # type: ignore[arg-type]
+    live = inspect_live_database("postgresql+psycopg://u:s3cr3t@localhost/db", engine=engine)
 
     assert live["read_only_verified"] is True
     assert conn.executed_sql[0].upper() == "SHOW TRANSACTION_READ_ONLY"
@@ -264,7 +264,7 @@ def test_inspect_live_database_aborts_if_server_not_readonly():
     conn = _FakeConnection(transaction_read_only="off")
     engine = _FakeEngine(conn)
     with pytest.raises(SchemaInspectionError, match="NOT read-only"):
-        inspect_live_database("postgresql+psycopg://u:p@localhost/db", engine=engine)  # type: ignore[arg-type]
+        inspect_live_database("postgresql+psycopg://u:p@localhost/db", engine=engine)
 
     assert conn.executed_sql == ["SHOW transaction_read_only"]
     assert conn.rolled_back is True
@@ -302,7 +302,7 @@ def test_inspect_live_database_wraps_operational_error_without_leaking_url():
         )
     )
     with pytest.raises(SchemaInspectionError) as exc_info:
-        inspect_live_database(secret_url, engine=_FakeEngine(conn))  # type: ignore[arg-type]
+        inspect_live_database(secret_url, engine=_FakeEngine(conn))
 
     msg = str(exc_info.value)
     assert "TopSecretPw" not in msg

@@ -16,8 +16,8 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.config import get_settings
-from app.database.alembic_safety import (
+from app.core.config import get_settings  # noqa: E402
+from app.database.alembic_safety import (  # noqa: E402
     build_alembic_connect_args,
     collect_secret_fragments,
     guard_autogenerate_directives,
@@ -26,7 +26,7 @@ from app.database.alembic_safety import (
     resolve_alembic_url,
     sanitize_alembic_error,
 )
-from app.models import Base
+from app.models import Base  # noqa: E402
 
 config = context.config
 

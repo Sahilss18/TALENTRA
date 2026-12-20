@@ -70,6 +70,7 @@ def record_audit_event(
     reason_code: str | None = None,
     ip_address: str | None = None,
     correlation_id: UUID | None = None,
+    occurred_at: datetime | None = None,
 ) -> AuditEvent:
     """Append an audit event inside the caller's active database transaction."""
     ctx = get_request_context()
@@ -80,19 +81,22 @@ def record_audit_event(
         else _parse_correlation_uuid(ctx.correlation_id if ctx else None)
     )
 
-    event = AuditEvent(
-        actor_user_id=actor_user_id,
-        action_code=action_code[:100],
-        entity_schema=entity_schema[:63],
-        entity_table=entity_table[:63],
-        entity_id=entity_id,
-        ip_address=resolved_ip,
-        correlation_id=resolved_corr,
-        before_data=_sanitize_audit_payload(before_data),
-        after_data=_sanitize_audit_payload(after_data),
-        reason_code=reason_code[:80] if reason_code else None,
-        created_by=actor_user_id,
-    )
+    event_kwargs: dict[str, Any] = {
+        "actor_user_id": actor_user_id,
+        "action_code": action_code[:100],
+        "entity_schema": entity_schema[:63],
+        "entity_table": entity_table[:63],
+        "entity_id": entity_id,
+        "ip_address": resolved_ip,
+        "correlation_id": resolved_corr,
+        "before_data": _sanitize_audit_payload(before_data),
+        "after_data": _sanitize_audit_payload(after_data),
+        "reason_code": reason_code[:80] if reason_code else None,
+        "created_by": actor_user_id,
+    }
+    if occurred_at is not None:
+        event_kwargs["occurred_at"] = occurred_at
+    event = AuditEvent(**event_kwargs)
     db.add(event)
     return event
 

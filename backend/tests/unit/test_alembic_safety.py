@@ -32,7 +32,7 @@ ALEMBIC_ENV_PATH = REPO_ROOT / "database" / "migrations" / "env.py"
 
 
 def _make_settings(**overrides: Any) -> Settings:
-    return Settings(_env_file=None, **overrides)  # type: ignore[call-arg]
+    return Settings(_env_file=None, **overrides)
 
 
 # --- 1. SSL mode forwarding ---

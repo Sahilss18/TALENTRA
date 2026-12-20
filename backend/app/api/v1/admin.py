@@ -2,28 +2,43 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Response, status
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_global_permissions
 from app.core.permissions import (
     PERM_AUDIT_READ,
+    PERM_DASHBOARD_READ,
+    PERM_DEVICE_MANAGE,
+    PERM_DEVICE_READ,
     PERM_MASTER_WRITE,
+    PERM_SECURITY_EVENT_READ,
+    PERM_SESSION_READ,
     PERM_USER_MANAGE,
     PERM_USER_READ,
 )
 from app.database.session import get_db
+from app.models.identity import UserSession
 from app.schemas.admin import (
+    AdminSessionResponse,
     AdminUserResponse,
     AdminUserStatusUpdateRequest,
     AuditEventResponse,
+    DashboardSummaryResponse,
+    LoginAttemptResponse,
 )
 from app.schemas.auth import AuthPrincipal
 from app.schemas.common import PageMeta, PageResponse
+from app.schemas.licensing import (
+    DeviceResponse,
+    DeviceRevokeRequest,
+    DeviceRevokeResponse,
+)
 from app.schemas.master import (
     CityCreate,
     CityResponse,
@@ -62,10 +77,176 @@ from app.schemas.master import (
     UiTranslationResponse,
     UiTranslationUpdate,
 )
-from app.services import admin_service, audit_service
+from app.services import (
+    admin_service,
+    audit_service,
+    dashboard_service,
+    licensing_service,
+    security_event_service,
+)
 from app.services import master_data_service as master_svc
 
 router = APIRouter(prefix="/admin", tags=["Administration"])
+
+
+# --- Dashboard & Security Events ---
+
+
+@router.get("/dashboard", response_model=DashboardSummaryResponse)
+def get_dashboard_summary(
+    _principal: Annotated[
+        AuthPrincipal, Depends(require_global_permissions(PERM_DASHBOARD_READ))
+    ],
+    db: Annotated[Session, Depends(get_db)],
+    recent_limit: Annotated[int, Query(ge=1, le=50)] = 10,
+) -> DashboardSummaryResponse:
+    summary = dashboard_service.get_admin_dashboard_summary(db, recent_limit=recent_limit)
+    return DashboardSummaryResponse(
+        generated_at=summary["generated_at"],
+        users=summary["users"],
+        organisations=summary["organisations"],
+        sessions=summary["sessions"],
+        devices=summary["devices"],
+        licences=summary["licences"],
+        security=summary["security"],
+        recent_security_events=[
+            AuditEventResponse.model_validate(e) for e in summary["recent_security_events"]
+        ],
+        recent_admin_actions=[
+            AuditEventResponse.model_validate(e) for e in summary["recent_admin_actions"]
+        ],
+    )
+
+
+@router.get("/security-events", response_model=PageResponse[AuditEventResponse])
+def list_security_events(
+    _principal: Annotated[
+        AuthPrincipal, Depends(require_global_permissions(PERM_SECURITY_EVENT_READ))
+    ],
+    db: Annotated[Session, Depends(get_db)],
+    actor_user_id: Annotated[int | None, Query(gt=0)] = None,
+    action_prefix: Annotated[str | None, Query(max_length=80)] = None,
+    occurred_from: Annotated[datetime | None, Query()] = None,
+    occurred_to: Annotated[datetime | None, Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> PageResponse[AuditEventResponse]:
+    items, total = security_event_service.list_security_events(
+        db,
+        actor_user_id=actor_user_id,
+        action_prefix=action_prefix,
+        occurred_from=occurred_from,
+        occurred_to=occurred_to,
+        limit=limit,
+        offset=offset,
+    )
+    return PageResponse(
+        items=[AuditEventResponse.model_validate(i) for i in items],
+        meta=PageMeta(total=total, limit=limit, offset=offset),
+    )
+
+
+@router.get("/login-attempts", response_model=PageResponse[LoginAttemptResponse])
+def list_login_attempts(
+    _principal: Annotated[
+        AuthPrincipal, Depends(require_global_permissions(PERM_SECURITY_EVENT_READ))
+    ],
+    db: Annotated[Session, Depends(get_db)],
+    user_account_id: Annotated[int | None, Query(gt=0)] = None,
+    success: Annotated[bool | None, Query()] = None,
+    ip_address: Annotated[str | None, Query(max_length=64)] = None,
+    since: Annotated[datetime | None, Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> PageResponse[LoginAttemptResponse]:
+    items, total = licensing_service.list_login_attempts(
+        db,
+        user_account_id=user_account_id,
+        success=success,
+        ip_address=ip_address,
+        since=since,
+        limit=limit,
+        offset=offset,
+    )
+    return PageResponse(
+        items=[LoginAttemptResponse.model_validate(i) for i in items],
+        meta=PageMeta(total=total, limit=limit, offset=offset),
+    )
+
+
+# --- Admin Sessions & Devices ---
+
+
+@router.get("/sessions", response_model=PageResponse[AdminSessionResponse])
+def list_admin_sessions(
+    _principal: Annotated[AuthPrincipal, Depends(require_global_permissions(PERM_SESSION_READ))],
+    db: Annotated[Session, Depends(get_db)],
+    user_account_id: Annotated[int | None, Query(gt=0)] = None,
+    active_only: Annotated[bool, Query()] = True,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> PageResponse[AdminSessionResponse]:
+    stmt = select(UserSession)
+    if user_account_id is not None:
+        stmt = stmt.where(UserSession.user_account_id == user_account_id)
+    if active_only:
+        now = datetime.now(UTC)
+        stmt = stmt.where(UserSession.ended_at.is_(None), UserSession.expires_at > now)
+    total = int(db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one())
+    items = list(
+        db.execute(
+            stmt.order_by(UserSession.last_activity_at.desc(), UserSession.id.desc())
+            .limit(limit)
+            .offset(offset)
+        )
+        .scalars()
+        .all()
+    )
+    return PageResponse(
+        items=[AdminSessionResponse.model_validate(i) for i in items],
+        meta=PageMeta(total=total, limit=limit, offset=offset),
+    )
+
+
+@router.get("/devices", response_model=PageResponse[DeviceResponse])
+def list_admin_devices(
+    _principal: Annotated[AuthPrincipal, Depends(require_global_permissions(PERM_DEVICE_READ))],
+    db: Annotated[Session, Depends(get_db)],
+    user_account_id: Annotated[int | None, Query(gt=0)] = None,
+    include_revoked: Annotated[bool, Query()] = True,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> PageResponse[DeviceResponse]:
+    items, total = licensing_service.list_devices(
+        db,
+        user_account_id=user_account_id,
+        include_revoked=include_revoked,
+        limit=limit,
+        offset=offset,
+    )
+    return PageResponse(
+        items=[DeviceResponse.model_validate(i) for i in items],
+        meta=PageMeta(total=total, limit=limit, offset=offset),
+    )
+
+
+@router.post("/devices/{device_id}/revoke", response_model=DeviceRevokeResponse)
+def revoke_admin_device(
+    device_id: int,
+    payload: DeviceRevokeRequest,
+    principal: Annotated[AuthPrincipal, Depends(require_global_permissions(PERM_DEVICE_MANAGE))],
+    db: Annotated[Session, Depends(get_db)],
+) -> DeviceRevokeResponse:
+    device, sessions_revoked = licensing_service.revoke_device(
+        db,
+        device_id,
+        actor_user_id=principal.user_id,
+        reason_code=payload.reason_code,
+    )
+    return DeviceRevokeResponse(
+        device=DeviceResponse.model_validate(device),
+        sessions_revoked=sessions_revoked,
+    )
 
 
 # --- Audit Trail (Read-only) ---
@@ -167,8 +348,14 @@ def soft_delete_user(
     user_id: int,
     principal: Annotated[AuthPrincipal, Depends(require_global_permissions(PERM_USER_MANAGE))],
     db: Annotated[Session, Depends(get_db)],
+    reason_code: Annotated[str | None, Query(min_length=1, max_length=80)] = "admin_soft_delete",
 ) -> AdminUserResponse:
-    user = admin_service.soft_delete_user(db, user_id, actor_user_id=principal.user_id)
+    user = admin_service.soft_delete_user(
+        db,
+        user_id,
+        actor_user_id=principal.user_id,
+        reason_code=reason_code,
+    )
     return AdminUserResponse.model_validate(user)
 
 

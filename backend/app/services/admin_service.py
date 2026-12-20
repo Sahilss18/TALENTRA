@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Any, Literal, cast
 
-from sqlalchemy import func, select
+from sqlalchemy import CursorResult, func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import BadRequestError, ConflictError, NotFoundError
@@ -159,9 +159,34 @@ def update_user_status(
         _guard_admin_deactivation(db, target_user_id=user.id, actor_user_id=actor_user_id)
 
     before = snapshot_model(user, _USER_SNAPSHOT_FIELDS)
-    user.account_status = account_status
-    user.updated_at = datetime.now(UTC)
-    user.updated_by = actor_user_id
+    now = datetime.now(UTC)
+
+    # Atomic conditional UPDATE prevents reviving a concurrently soft-deleted row
+    # even on engines where SELECT ... FOR UPDATE is a no-op (e.g., SQLite).
+    res = cast(
+        CursorResult[Any],
+        db.execute(
+            update(UserAccount)
+            .where(
+                UserAccount.id == user.id,
+                UserAccount.deleted_at.is_(None),
+                UserAccount.account_status == before["account_status"],
+            )
+            .values(
+                account_status=account_status,
+                updated_at=now,
+                updated_by=actor_user_id,
+            )
+            .execution_options(synchronize_session=False)
+        ),
+    )
+    if res.rowcount != 1:
+        db.rollback()
+        raise ConflictError(
+            "Account was modified concurrently or soft-deleted",
+            code="account_deleted",
+        )
+    db.refresh(user)
 
     if account_status != "active":
         revoke_all_user_sessions(
