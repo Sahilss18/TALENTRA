@@ -87,19 +87,21 @@ def test_member1_columns_types_and_nullability_match_reference_and_live_neon():
 
 
 def test_foreign_keys_resolve_internally_and_list_exact_cross_schema_targets():
-    cross_schema: set[tuple[str, str, str]] = set()
+    deferred_cross_schema: set[tuple[str, str, str]] = set()
     for fq_table, sa_table in Base.metadata.tables.items():
         for fk in sa_table.foreign_keys:
             target = fk.target_fullname
             target_table = target.rsplit(".", 1)[0]
-            if target_table.split(".", 1)[0] in MEMBER1_SCHEMAS:
-                # Internal FK must resolve cleanly to a mapped Column object.
-                assert fk.column is not None
-                assert fk.column.table.fullname == target_table
-            else:
-                cross_schema.add((fq_table, fk.parent.name, target))
+            assert target_table.split(".", 1)[0] in MEMBER1_SCHEMAS
+            # Internal FK must resolve cleanly to a mapped Column object.
+            assert fk.column is not None
+            assert fk.column.table.fullname == target_table
+        for col in sa_table.columns:
+            deferred = col.info.get("deferred_fk")
+            if deferred is not None:
+                deferred_cross_schema.add((fq_table, col.name, deferred["target"]))
 
-    assert cross_schema == EXPECTED_CROSS_SCHEMA_FKS
+    assert deferred_cross_schema == EXPECTED_CROSS_SCHEMA_FKS
 
 
 def test_postgresql_specific_types_indexes_and_model_mixins():

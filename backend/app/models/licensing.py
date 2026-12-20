@@ -46,8 +46,13 @@ class Licence(IdentityPKMixin, AuditColumnsMixin, Base):
 
     subscription_id: Mapped[int] = mapped_column(
         BigInteger,
-        ForeignKey("billing.subscription.id", ondelete="RESTRICT"),
         nullable=False,
+        info={
+            "deferred_fk": {
+                "target": "billing.subscription.id",
+                "ondelete": "RESTRICT",
+            }
+        },
     )
     max_users: Mapped[int] = mapped_column(Integer, nullable=False)
     max_devices_per_user: Mapped[int] = mapped_column(Integer, nullable=False)

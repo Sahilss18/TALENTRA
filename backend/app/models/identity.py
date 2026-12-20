@@ -212,8 +212,13 @@ class UserRole(IdentityPKMixin, AuditColumnsMixin, Base):
     )
     organisation_id: Mapped[int | None] = mapped_column(
         BigInteger,
-        ForeignKey("organisation.organisation.id", ondelete="CASCADE"),
         nullable=True,
+        info={
+            "deferred_fk": {
+                "target": "organisation.organisation.id",
+                "ondelete": "CASCADE",
+            }
+        },
     )
 
     user_account: Mapped[UserAccount] = relationship(
@@ -385,13 +390,23 @@ class CandidateOrganisationBlock(IdentityPKMixin, AuditColumnsMixin, Base):
 
     candidate_profile_id: Mapped[int] = mapped_column(
         BigInteger,
-        ForeignKey("profile.candidate_profile.id", ondelete="CASCADE"),
         nullable=False,
+        info={
+            "deferred_fk": {
+                "target": "profile.candidate_profile.id",
+                "ondelete": "CASCADE",
+            }
+        },
     )
     organisation_id: Mapped[int] = mapped_column(
         BigInteger,
-        ForeignKey("organisation.organisation.id", ondelete="CASCADE"),
         nullable=False,
+        info={
+            "deferred_fk": {
+                "target": "organisation.organisation.id",
+                "ondelete": "CASCADE",
+            }
+        },
     )
     reason_code: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
