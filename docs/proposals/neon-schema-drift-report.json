@@ -1,0 +1,1902 @@
+﻿{
+  "read_only_verified": true,
+  "server_version": "18.7 (fc890652)",
+  "summary": {
+    "has_confirmed_drift": true,
+    "confirmed_drift_counts": {
+      "extensions": 1,
+      "schemas": 0,
+      "tables": 0,
+      "views": 0,
+      "functions": 0,
+      "triggers": 0,
+      "columns": 190,
+      "primary_keys": 0,
+      "foreign_keys": 0,
+      "unique_constraints": 0,
+      "indexes": 1
+    },
+    "not_compared_counts": {
+      "check_constraints": 55,
+      "exclude_constraints": 2,
+      "unparsed_table_clauses": 0,
+      "unparsed_reference_indexes": 0,
+      "unparsed_live_indexes": 0,
+      "unparsed_statements": 0,
+      "body_comparisons_not_performed": 6
+    }
+  },
+  "confirmed_drift": {
+    "extensions": {
+      "missing_in_live": [],
+      "extra_in_live": [
+        "plpgsql"
+      ]
+    },
+    "schemas": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "tables": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "views": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "functions": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "triggers": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "columns": {
+      "missing_in_live": [],
+      "extra_in_live": [],
+      "type_mismatches": [
+        {
+          "table": "ai.candidate_embedding",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.job_embedding",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.match_evaluation",
+          "column": "evaluated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.match_evidence",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.model_registry",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.model_run",
+          "column": "occurred_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "ai.prompt_template",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_candidate",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_candidate",
+          "column": "effective_from",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_candidate",
+          "column": "effective_to",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_job",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_job",
+          "column": "effective_from",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.dim_job",
+          "column": "effective_to",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.fact_application",
+          "column": "loaded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "analytics.fact_hiring",
+          "column": "loaded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.credit_consumption",
+          "column": "consumed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.invoice",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.invoice",
+          "column": "issued_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.payment_order",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.payment_order",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.plan",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.profile_download_history",
+          "column": "downloaded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.refund",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.subscription",
+          "column": "cancelled_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.subscription",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.wallet",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "billing.wallet_ledger",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.community_post",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.community_post",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.community_post",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.community_reaction",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.faq",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.faq",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.job_alert_preference",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.job_alert_preference",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.notification",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.notification",
+          "column": "read_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.notification_delivery",
+          "column": "attempted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.notification_delivery",
+          "column": "delivered_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.notification_preference",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.privacy_preference",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.support_ticket",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "comms.support_ticket",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_application",
+          "column": "applied_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_assignment",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_assignment",
+          "column": "ends_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_assignment",
+          "column": "starts_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_availability",
+          "column": "available_from",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_availability",
+          "column": "available_to",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_availability",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_earnings_snapshot",
+          "column": "recorded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_earnings_snapshot",
+          "column": "source_updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_handoff",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_handoff",
+          "column": "last_reconciled_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_rating",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_request",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_request",
+          "column": "ends_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_request",
+          "column": "starts_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_request",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_service",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_service",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_worker_list",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_worker_profile",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "gig.gig_worker_profile",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.audit_event",
+          "column": "occurred_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.block_entry",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.candidate_organisation_block",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.consent_record",
+          "column": "recorded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.consent_record",
+          "column": "withdrawn_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.credential",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.credential",
+          "column": "password_changed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.credential",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.role",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.role",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.role_permission",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_account",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_account",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_account",
+          "column": "email_verified_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_account",
+          "column": "phone_verified_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_account",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_role",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_session",
+          "column": "ended_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_session",
+          "column": "expires_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_session",
+          "column": "last_activity_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "identity.user_session",
+          "column": "started_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "integration.external_reference",
+          "column": "last_synced_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "integration.integration_event",
+          "column": "processed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "integration.integration_event",
+          "column": "received_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "integration.sync_checkpoint",
+          "column": "last_attempt_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "integration.sync_checkpoint",
+          "column": "last_success_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application",
+          "column": "applied_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application",
+          "column": "withdrawn_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application_answer",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.application_status_history",
+          "column": "changed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.interview",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.interview",
+          "column": "scheduled_end",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.interview",
+          "column": "scheduled_start",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_position",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_position",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "application_deadline",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "closed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "published_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_requirement",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.job_skill",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.join_record",
+          "column": "recorded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.offer",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.offer",
+          "column": "expires_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.offer",
+          "column": "issued_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.offer",
+          "column": "responded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.questionnaire",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.questionnaire",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "jobs.shortlist_history",
+          "column": "occurred_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.licence",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.login_attempt",
+          "column": "attempted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.registered_device",
+          "column": "registered_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.registered_device",
+          "column": "revoked_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.seat_allocation",
+          "column": "allocated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.seat_allocation",
+          "column": "released_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "licensing.session_revocation",
+          "column": "revoked_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.city",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.city",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.country",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.country",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.industry",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.industry",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.job_role",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.job_role",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.qualification",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.qualification",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.skill",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.skill",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.state",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "master.state",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.account_admin",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation_identifier",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation_location",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.organisation_location",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.recruiter_mapping",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.verification_record",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.verification_record",
+          "column": "expires_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "organisation.verification_record",
+          "column": "verified_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.assessment",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.assessment_score",
+          "column": "completed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_activity",
+          "column": "occurred_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_contact",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_contact",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_contact",
+          "column": "verified_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_language",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_profile",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_profile",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_profile",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_project",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_project",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_search_history",
+          "column": "searched_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_skill",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.candidate_skill",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.education",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.education",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.job_bookmark",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.profile_view_history",
+          "column": "viewed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.referral_event",
+          "column": "occurred_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume",
+          "column": "deleted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume_template",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume_template",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.resume_version",
+          "column": "uploaded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.work_experience",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "profile.work_experience",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.consultant_request",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.consultant_request",
+          "column": "responded_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.outreach_batch",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.outreach_batch",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.outreach_recipient",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.outreach_recipient",
+          "column": "sent_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.sourcing_request",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.sourcing_request",
+          "column": "updated_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "sourcing.sourcing_shortlist",
+          "column": "submitted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "transparency.appeal_review",
+          "column": "reviewed_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "transparency.decision_appeal",
+          "column": "resolved_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "transparency.decision_appeal",
+          "column": "submitted_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "transparency.decision_reason",
+          "column": "created_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        },
+        {
+          "table": "transparency.decision_record",
+          "column": "decided_at",
+          "expected": "timestamp",
+          "actual": "timestamptz"
+        }
+      ],
+      "nullability_mismatches": []
+    },
+    "primary_keys": {
+      "mismatches": []
+    },
+    "foreign_keys": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "unique_constraints": {
+      "missing_in_live": [],
+      "extra_in_live": []
+    },
+    "indexes": {
+      "missing_in_live": [],
+      "extra_in_live": [],
+      "definition_mismatches": [
+        {
+          "name": "idx_job_published_deadline",
+          "expected": "jobs.job_requirement: btree (application_deadline) WHERE is_published = true and deleted_at is null",
+          "actual": "jobs.job_requirement: btree (application_deadline) WHERE (is_published = true) and(deleted_at is null)"
+        }
+      ]
+    }
+  },
+  "not_compared": {
+    "note": "Items listed here reflect parser or comparison-scope limitations and are NOT reported as confirmed schema drift.",
+    "check_constraints": [
+      {
+        "table": "master.city",
+        "definition": "CHECK (latitude IS NULL OR latitude BETWEEN -90 AND 90)"
+      },
+      {
+        "table": "master.city",
+        "definition": "CHECK (longitude IS NULL OR longitude BETWEEN -180 AND 180)"
+      },
+      {
+        "table": "identity.user_account",
+        "definition": "CHECK (account_status IN ('pending','active','suspended','closed'))"
+      },
+      {
+        "table": "identity.user_account",
+        "definition": "CHECK (phone_e164 IS NULL OR phone_e164 ~ '^\\+[1-9][0-9]{7,14}$')"
+      },
+      {
+        "table": "identity.user_session",
+        "definition": "CHECK (expires_at > started_at)"
+      },
+      {
+        "table": "identity.user_session",
+        "definition": "CHECK (ended_at IS NULL OR ended_at >= started_at)"
+      },
+      {
+        "table": "identity.block_entry",
+        "definition": "CHECK (blocker_user_id <> blocked_user_id)"
+      },
+      {
+        "table": "organisation.organisation",
+        "definition": "CHECK (organisation_type IN ('employer','client','staffing_agency','consultancy','campus'))"
+      },
+      {
+        "table": "organisation.organisation",
+        "definition": "CHECK (verification_status IN ('unverified','pending','verified','rejected','expired'))"
+      },
+      {
+        "table": "organisation.recruiter_mapping",
+        "definition": "CHECK (valid_to IS NULL OR valid_to >= valid_from)"
+      },
+      {
+        "table": "profile.candidate_profile",
+        "definition": "CHECK (total_experience_months >= 0)"
+      },
+      {
+        "table": "profile.candidate_profile",
+        "definition": "CHECK (completion_score BETWEEN 0 AND 100)"
+      },
+      {
+        "table": "profile.candidate_profile",
+        "definition": "CHECK ((current_salary IS NULL) = (current_salary_currency IS NULL))"
+      },
+      {
+        "table": "profile.candidate_profile",
+        "definition": "CHECK ((expected_salary IS NULL) = (expected_salary_currency IS NULL))"
+      },
+      {
+        "table": "profile.education",
+        "definition": "CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date)"
+      },
+      {
+        "table": "profile.work_experience",
+        "definition": "CHECK (end_date IS NULL OR end_date >= start_date)"
+      },
+      {
+        "table": "profile.work_experience",
+        "definition": "CHECK (NOT is_current OR end_date IS NULL)"
+      },
+      {
+        "table": "profile.candidate_skill",
+        "definition": "CHECK (months_experience IS NULL OR months_experience >= 0)"
+      },
+      {
+        "table": "profile.resume_version",
+        "definition": "CHECK (version_number > 0)"
+      },
+      {
+        "table": "profile.candidate_project",
+        "definition": "CHECK(end_date IS NULL OR start_date IS NULL OR end_date >= start_date)"
+      },
+      {
+        "table": "profile.assessment_score",
+        "definition": "CHECK(max_score > 0 AND score >= 0 AND score <= max_score)"
+      },
+      {
+        "table": "profile.course_enrolment",
+        "definition": "CHECK(completed_at IS NULL OR enrolled_at IS NULL OR completed_at >= enrolled_at)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK (positions_count > 0)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK(min_experience_months IS NULL OR min_experience_months >= 0)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK(max_experience_months IS NULL OR max_experience_months >= 0)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK(max_experience_months IS NULL OR min_experience_months IS NULL OR max_experience_months >= min_experience_months)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK(max_salary IS NULL OR min_salary IS NULL OR max_salary >= min_salary)"
+      },
+      {
+        "table": "jobs.job_requirement",
+        "definition": "CHECK((min_salary IS NULL AND max_salary IS NULL AND salary_currency IS NULL) OR salary_currency IS NOT NULL)"
+      },
+      {
+        "table": "jobs.job_position",
+        "definition": "CHECK (positions_count > 0)"
+      },
+      {
+        "table": "jobs.job_skill",
+        "definition": "CHECK(requirement_level IN ('mandatory','preferred'))"
+      },
+      {
+        "table": "jobs.job_skill",
+        "definition": "CHECK(importance_weight BETWEEN 0 AND 100)"
+      },
+      {
+        "table": "jobs.interview",
+        "definition": "CHECK(scheduled_end > scheduled_start)"
+      },
+      {
+        "table": "jobs.offer",
+        "definition": "CHECK((salary_amount IS NULL) = (salary_currency IS NULL))"
+      },
+      {
+        "table": "jobs.offer",
+        "definition": "CHECK(expires_at IS NULL OR issued_at IS NULL OR expires_at >= issued_at)"
+      },
+      {
+        "table": "ai.match_evaluation",
+        "definition": "CHECK (total_score BETWEEN 0 AND 100)"
+      },
+      {
+        "table": "transparency.decision_record",
+        "definition": "CHECK(decision_code IN ('shortlisted','rejected','selected','offer_issued','withdrawn','hold'))"
+      },
+      {
+        "table": "transparency.decision_record",
+        "definition": "CHECK(decision_source IN ('human','rule','system'))"
+      },
+      {
+        "table": "sourcing.sourcing_request",
+        "definition": "CHECK (target_count > 0)"
+      },
+      {
+        "table": "gig.gig_service",
+        "definition": "CHECK((rate_amount IS NULL) = (rate_currency IS NULL))"
+      },
+      {
+        "table": "gig.gig_service",
+        "definition": "CHECK(rate_amount IS NULL OR rate_amount >= 0)"
+      },
+      {
+        "table": "gig.gig_availability",
+        "definition": "CHECK(available_to > available_from)"
+      },
+      {
+        "table": "gig.gig_request",
+        "definition": "CHECK(ends_at > starts_at)"
+      },
+      {
+        "table": "gig.gig_request",
+        "definition": "CHECK(price_amount >= 0)"
+      },
+      {
+        "table": "gig.gig_request",
+        "definition": "CHECK(price_type IN ('fixed','hourly','daily','project'))"
+      },
+      {
+        "table": "gig.gig_assignment",
+        "definition": "CHECK(ends_at > starts_at)"
+      },
+      {
+        "table": "gig.gig_worker_list",
+        "definition": "CHECK(list_type IN ('favourite','blacklist'))"
+      },
+      {
+        "table": "gig.gig_rating",
+        "definition": "CHECK (rating BETWEEN 1 AND 5)"
+      },
+      {
+        "table": "billing.plan",
+        "definition": "CHECK(price_amount >= 0)"
+      },
+      {
+        "table": "billing.subscription",
+        "definition": "CHECK(ends_at >= starts_at)"
+      },
+      {
+        "table": "billing.wallet_ledger",
+        "definition": "CHECK(amount <> 0)"
+      },
+      {
+        "table": "billing.payment_order",
+        "definition": "CHECK(amount > 0)"
+      },
+      {
+        "table": "billing.refund",
+        "definition": "CHECK(amount > 0)"
+      },
+      {
+        "table": "licensing.licence",
+        "definition": "CHECK (max_users > 0)"
+      },
+      {
+        "table": "licensing.licence",
+        "definition": "CHECK (max_devices_per_user > 0)"
+      },
+      {
+        "table": "integration.sync_checkpoint",
+        "definition": "CHECK(sync_direction IN ('inbound','outbound','bidirectional'))"
+      }
+    ],
+    "exclude_constraints": [
+      {
+        "table": "gig.gig_assignment",
+        "definition": "EXCLUDE USING gist (gig_worker_profile_id WITH =, tstzrange(starts_at, ends_at, '[)') WITH &&)"
+      },
+      {
+        "table": "billing.subscription",
+        "definition": "EXCLUDE USING gist (organisation_id WITH =, daterange(starts_at, ends_at, '[]') WITH &&) WHERE (status IN ('active','pending'))"
+      }
+    ],
+    "unparsed_table_clauses": [],
+    "unparsed_reference_indexes": [],
+    "unparsed_live_indexes": [],
+    "unparsed_statements": [],
+    "body_comparisons_not_performed": [
+      "view SQL definitions",
+      "function bodies",
+      "trigger timing/event/WHEN conditions",
+      "column DEFAULT expressions",
+      "foreign key ON UPDATE actions",
+      "Section 14A dynamic DO $$ body (modeled deterministically for audit columns/FKs)"
+    ]
+  },
+  "diagnostics": {
+    "tables_missing_section_14a_audit_columns": [],
+    "rls_enabled_tables": [],
+    "vector_columns": [
+      {
+        "table": "ai.candidate_embedding",
+        "column": "embedding",
+        "type": "vector(768)"
+      },
+      {
+        "table": "ai.job_embedding",
+        "column": "embedding",
+        "type": "vector(768)"
+      }
+    ],
+    "identity_user_account_fks": [
+      {
+        "name": "fk_user_account_created_by",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL"
+      },
+      {
+        "name": "fk_user_account_updated_by",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL"
+      },
+      {
+        "name": "fk_user_created_by",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL"
+      },
+      {
+        "name": "fk_user_updated_by",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL"
+      },
+      {
+        "name": "user_account_preferred_language_id_fkey",
+        "signature": "(preferred_language_id)->master.language(id):ON DELETE SET NULL"
+      }
+    ],
+    "reference_duplicate_fk_signatures": [
+      {
+        "table": "billing.subscription",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_subscription_created_by"
+        ]
+      },
+      {
+        "table": "billing.wallet_ledger",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_wallet_ledger_created_by"
+        ]
+      },
+      {
+        "table": "identity.user_account",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_user_created_by",
+          "fk_user_account_created_by"
+        ]
+      },
+      {
+        "table": "identity.user_account",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_user_updated_by",
+          "fk_user_account_updated_by"
+        ]
+      },
+      {
+        "table": "identity.user_role",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_user_role_created_by"
+        ]
+      },
+      {
+        "table": "jobs.interview",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_interview_created_by"
+        ]
+      },
+      {
+        "table": "jobs.job_requirement",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_job_requirement_updated_by"
+        ]
+      },
+      {
+        "table": "jobs.offer",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_offer_created_by"
+        ]
+      },
+      {
+        "table": "organisation.account_admin",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_account_admin_created_by"
+        ]
+      },
+      {
+        "table": "organisation.organisation",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_organisation_created_by"
+        ]
+      },
+      {
+        "table": "organisation.organisation",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_organisation_updated_by"
+        ]
+      },
+      {
+        "table": "organisation.organisation_location",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_organisation_location_created_by"
+        ]
+      },
+      {
+        "table": "organisation.organisation_location",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_organisation_location_updated_by"
+        ]
+      },
+      {
+        "table": "organisation.recruiter_mapping",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_recruiter_mapping_created_by"
+        ]
+      },
+      {
+        "table": "organisation.verification_record",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_verification_record_created_by"
+        ]
+      },
+      {
+        "table": "profile.candidate_profile",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_candidate_profile_created_by"
+        ]
+      },
+      {
+        "table": "profile.candidate_profile",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_candidate_profile_updated_by"
+        ]
+      },
+      {
+        "table": "profile.candidate_project",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_candidate_project_created_by"
+        ]
+      },
+      {
+        "table": "profile.education",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_education_created_by"
+        ]
+      },
+      {
+        "table": "profile.education",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_education_updated_by"
+        ]
+      },
+      {
+        "table": "profile.resume",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_resume_created_by"
+        ]
+      },
+      {
+        "table": "profile.work_experience",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_work_experience_created_by"
+        ]
+      },
+      {
+        "table": "profile.work_experience",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          null,
+          "fk_work_experience_updated_by"
+        ]
+      }
+    ],
+    "live_duplicate_fk_signatures": [
+      {
+        "table": "billing.subscription",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_subscription_created_by",
+          "subscription_created_by_fkey"
+        ]
+      },
+      {
+        "table": "billing.wallet_ledger",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_wallet_ledger_created_by",
+          "wallet_ledger_created_by_fkey"
+        ]
+      },
+      {
+        "table": "identity.user_account",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_user_account_created_by",
+          "fk_user_created_by"
+        ]
+      },
+      {
+        "table": "identity.user_account",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_user_account_updated_by",
+          "fk_user_updated_by"
+        ]
+      },
+      {
+        "table": "identity.user_role",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_user_role_created_by",
+          "user_role_created_by_fkey"
+        ]
+      },
+      {
+        "table": "jobs.interview",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_interview_created_by",
+          "interview_created_by_fkey"
+        ]
+      },
+      {
+        "table": "jobs.job_requirement",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_job_requirement_updated_by",
+          "job_requirement_updated_by_fkey"
+        ]
+      },
+      {
+        "table": "jobs.offer",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_offer_created_by",
+          "offer_created_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.account_admin",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "account_admin_created_by_fkey",
+          "fk_account_admin_created_by"
+        ]
+      },
+      {
+        "table": "organisation.organisation",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_organisation_created_by",
+          "organisation_created_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.organisation",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_organisation_updated_by",
+          "organisation_updated_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.organisation_location",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_organisation_location_created_by",
+          "organisation_location_created_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.organisation_location",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_organisation_location_updated_by",
+          "organisation_location_updated_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.recruiter_mapping",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_recruiter_mapping_created_by",
+          "recruiter_mapping_created_by_fkey"
+        ]
+      },
+      {
+        "table": "organisation.verification_record",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_verification_record_created_by",
+          "verification_record_created_by_fkey"
+        ]
+      },
+      {
+        "table": "profile.candidate_profile",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "candidate_profile_created_by_fkey",
+          "fk_candidate_profile_created_by"
+        ]
+      },
+      {
+        "table": "profile.candidate_profile",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "candidate_profile_updated_by_fkey",
+          "fk_candidate_profile_updated_by"
+        ]
+      },
+      {
+        "table": "profile.candidate_project",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "candidate_project_created_by_fkey",
+          "fk_candidate_project_created_by"
+        ]
+      },
+      {
+        "table": "profile.education",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "education_created_by_fkey",
+          "fk_education_created_by"
+        ]
+      },
+      {
+        "table": "profile.education",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "education_updated_by_fkey",
+          "fk_education_updated_by"
+        ]
+      },
+      {
+        "table": "profile.resume",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_resume_created_by",
+          "resume_created_by_fkey"
+        ]
+      },
+      {
+        "table": "profile.work_experience",
+        "signature": "(created_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_work_experience_created_by",
+          "work_experience_created_by_fkey"
+        ]
+      },
+      {
+        "table": "profile.work_experience",
+        "signature": "(updated_by)->identity.user_account(id):ON DELETE SET NULL",
+        "constraint_names": [
+          "fk_work_experience_updated_by",
+          "work_experience_updated_by_fkey"
+        ]
+      }
+    ],
+    "alembic_version_table_exists": false
+  },
+  "reference_counts": {
+    "extensions": 2,
+    "schemas": 14,
+    "tables": 119,
+    "views": 1,
+    "functions": 4,
+    "triggers": 8,
+    "indexes": 21
+  },
+  "live_counts": {
+    "extensions": 3,
+    "schemas": 14,
+    "tables": 119,
+    "views": 1,
+    "functions": 4,
+    "triggers": 8,
+    "indexes": 21
+  }
+}

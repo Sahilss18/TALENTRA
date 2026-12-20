@@ -16,8 +16,8 @@ BACKEND_DIR = REPO_ROOT / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.config import get_settings  # noqa: E402
-from app.database.alembic_safety import (  # noqa: E402
+from app.core.config import get_settings
+from app.database.alembic_safety import (
     build_alembic_connect_args,
     collect_secret_fragments,
     guard_autogenerate_directives,
@@ -26,7 +26,7 @@ from app.database.alembic_safety import (  # noqa: E402
     resolve_alembic_url,
     sanitize_alembic_error,
 )
-from app.models import Base  # noqa: E402
+from app.models import Base
 
 config = context.config
 
@@ -85,7 +85,7 @@ def run_migrations_offline() -> None:
         )
         with context.begin_transaction():
             context.run_migrations()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         sanitized = sanitize_alembic_error(exc, secret_values)
         raise RuntimeError(
             f"Alembic offline run failed ({type(exc).__name__}): {sanitized}"
@@ -120,7 +120,7 @@ def run_migrations_online() -> None:
             )
             with context.begin_transaction():
                 context.run_migrations()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         sanitized = sanitize_alembic_error(exc, secret_values)
         raise RuntimeError(
             f"Alembic online run failed ({type(exc).__name__}): {sanitized}"

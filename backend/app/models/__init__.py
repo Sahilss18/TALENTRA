@@ -1,9 +1,79 @@
-"""ORM model registry.
+"""Central ORM model registry.
 
-Domain models will be imported here starting in Phase 2 so Alembic and
-SQLAlchemy mappers discover them reliably without circular imports.
+All Member 1 models (`master`, `identity`, `licensing`) are imported here so
+SQLAlchemy mapper configuration and Alembic metadata inspection discover them
+reliably without circular imports.
+
+Models for Members 2, 3, and 4 will be registered here in subsequent phases.
 """
 
 from app.database.base import Base
+from app.models.identity import (
+    AuditEvent,
+    BlockEntry,
+    CandidateOrganisationBlock,
+    ConsentRecord,
+    Credential,
+    Permission,
+    Role,
+    RolePermission,
+    UserAccount,
+    UserRole,
+    UserSession,
+)
+from app.models.licensing import (
+    Licence,
+    LoginAttempt,
+    RegisteredDevice,
+    SeatAllocation,
+    SessionRevocation,
+)
+from app.models.master import (
+    City,
+    Country,
+    Industry,
+    JobRole,
+    Language,
+    LookupType,
+    LookupValue,
+    LookupValueTranslation,
+    Qualification,
+    Skill,
+    State,
+    UiTranslation,
+)
 
-__all__ = ["Base"]
+__all__ = [
+    "Base",
+    # master (12)
+    "City",
+    "Country",
+    "Industry",
+    "JobRole",
+    "Language",
+    "LookupType",
+    "LookupValue",
+    "LookupValueTranslation",
+    "Qualification",
+    "Skill",
+    "State",
+    "UiTranslation",
+    # identity (11)
+    "AuditEvent",
+    "BlockEntry",
+    "CandidateOrganisationBlock",
+    "ConsentRecord",
+    "Credential",
+    "Permission",
+    "Role",
+    "RolePermission",
+    "UserAccount",
+    "UserRole",
+    "UserSession",
+    # licensing (5)
+    "Licence",
+    "LoginAttempt",
+    "RegisteredDevice",
+    "SeatAllocation",
+    "SessionRevocation",
+]
