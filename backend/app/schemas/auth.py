@@ -47,7 +47,13 @@ def normalize_phone_e164(raw: str | None) -> str | None:
 
 @dataclass(frozen=True)
 class AuthPrincipal:
-    """Authenticated caller identity resolved server-side per request."""
+    """Authenticated caller identity resolved server-side per request.
+
+    SECURITY WARNING: `permissions` merges global permissions with permissions
+    granted inside `active_org_id` for display/profile (`/auth/me`) ONLY.
+    NEVER inspect `principal.permissions` directly for global authorization;
+    always use `require_global_permissions()` or `has_global_permission()`.
+    """
 
     user_id: int
     session_id: int

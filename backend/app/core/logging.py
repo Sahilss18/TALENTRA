@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import sys
 from datetime import UTC, datetime
 from typing import Any
@@ -36,20 +37,61 @@ SENSITIVE_KEYS = frozenset(
 )
 
 
+_NON_SECRET_KEYS = frozenset(
+    {
+        "token_count",
+        "tokens_count",
+        "token_limit",
+        "token_budget",
+        "prompt_token_count",
+        "completion_token_count",
+    }
+)
+
+_SENSITIVE_SEGMENT_PATTERN = re.compile(
+    r"(?:^|_)(password|passwd|pwd|secret|api_key|apikey|private_key|"
+    r"encryption_key|lookup_hash_key|credential|authorization|cookie|"
+    r"database_url|direct_database_url|dsn|token)(?:_|$)"
+)
+_SENSITIVE_SUFFIX_PATTERN = re.compile(r"(?:^|_)(encrypted|hash)$")
+
+
+def _normalize_key_for_match(key: str) -> str:
+    """Convert CamelCase, hyphens, dots, and spaces to lower snake_case."""
+    step1 = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", key)
+    step2 = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", step1)
+    step3 = re.sub(r"[-\s.]+", "_", step2)
+    return re.sub(r"_+", "_", step3).strip("_").lower()
+
+
+def _is_sensitive_key(key: str) -> bool:
+    normalized = _normalize_key_for_match(key)
+    if normalized in _NON_SECRET_KEYS:
+        return False
+    if key.lower() in SENSITIVE_KEYS or normalized in SENSITIVE_KEYS:
+        return True
+    return bool(
+        _SENSITIVE_SEGMENT_PATTERN.search(normalized)
+        or _SENSITIVE_SUFFIX_PATTERN.search(normalized)
+    )
+
+
+def _redact_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        return redact_mapping(value)
+    if isinstance(value, list):
+        return [_redact_value(item) for item in value]
+    return value
+
+
 def redact_mapping(data: dict[str, Any]) -> dict[str, Any]:
-    """Recursively redact values whose keys match sensitive names."""
+    """Recursively redact values whose keys match exact or compound sensitive names."""
     sanitized: dict[str, Any] = {}
     for key, value in data.items():
-        if key.lower() in SENSITIVE_KEYS:
+        if _is_sensitive_key(key):
             sanitized[key] = REDACTED
-        elif isinstance(value, dict):
-            sanitized[key] = redact_mapping(value)
-        elif isinstance(value, list):
-            sanitized[key] = [
-                redact_mapping(item) if isinstance(item, dict) else item for item in value
-            ]
         else:
-            sanitized[key] = value
+            sanitized[key] = _redact_value(value)
     return sanitized
 
 

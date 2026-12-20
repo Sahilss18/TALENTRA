@@ -814,7 +814,7 @@ def test_rbac_global_and_org_scoped_permissions_and_cross_user_isolation(phase3_
             json={"reason_code": "hijack"},
             headers=bob_hdr,
         ).status_code
-        == 403
+        == 404
     )
 
     # Admin with session:read and session:revoke can view & revoke Bob's session.

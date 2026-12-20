@@ -73,7 +73,7 @@ All 28 tables inherit `IdentityPKMixin` (`BIGINT GENERATED ALWAYS AS IDENTITY`) 
 3. `identity.candidate_organisation_block.organisation_id` → `organisation.organisation.id` (Member 3)
 4. `licensing.licence.subscription_id` → `billing.subscription.id` (Member 4)
 
-All 4 foreign-key column declarations are preserved faithfully on Member 1's models; ORM `relationship()` attributes pointing to sibling classes are intentionally deferred to avoid circular imports or stub models.
+All 4 cross-schema foreign keys are preserved as exact `BigInteger` columns with `column.info["deferred_fk"]` metadata (`target`, `ondelete`) **without** attaching unresolved `ForeignKey(...)` objects until Members 2/3/4 register their models in `Base.metadata`. This prevents SQLAlchemy `NoReferencedTableError` during `session.flush()` while PostgreSQL continues enforcing all 4 real FK constraints live on Neon. ORM `relationship()` attributes are similarly deferred.
 
 ---
 
